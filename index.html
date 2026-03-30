@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>Corridas SENAI</title>
+    <style>
+        .video-thumbnail {
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .video-thumbnail:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dark">
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-dark bg-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Corridas SENAI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasDarkNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+        </div>
+    </nav>
+
+    <div class="mt-5 pt-5 text-center">
+        <h1 class="text-white mb-4">Corridas e GPs</h1>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Card Corridas - Fórmula 1 -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card bg-dark text-white border-light">
+                    <img src="https://i.pinimg.com/736x/19/73/7c/19737cbe47e8337519cd1e4af1e7a011.jpg" 
+                         class="card-img-top video-thumbnail" alt="F1">
+                    <div class="card-body">
+                        <h5 class="card-title">Corridas</h5>
+                        <p class="card-text">Corridas e GPs que irão acontecer no instituto SENAI Shunji Nishimura.</p>
+                        <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#videoModal">
+                            ▶ Assistir Fórmula 1
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card Times -->
+            <div class="col-md-4 col-sm-6">
+                <div class="card">
+                    <img src="https://images.pexels.com/photos/35210800/pexels-photo-35210800.jpeg?cs=srgb&dl=pexels-jonathanborba-35210800.jpg&fm=jpg" 
+                         class="card-img-top" alt="Times">
+                    <div class="card-body">
+                        <h5 class="card-title">Times</h5>
+                        <p class="card-text">Ver times que irão correr no próximo evento.</p>
+                        <button class="btn btn-primary" onclick="reproduzirAudio('times')">Ver mais</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Modal com Vídeo de Fórmula 1 -->
+    <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title">Fórmula 1 - Corrida na Pista 🔥</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <video id="raceVideo" width="100%" controls autoplay muted loop>
+                        <source src="https://cdn.pixabay.com/video/2024/09/25/233208_large.mp4" 
+                                type="video/mp4">
+                        Seu navegador não suporta o vídeo.
+                    </video>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="audioCorreidas"></audio>
+    <audio id="audioTimes"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function reproduzirAudio(tipo) {
+            let audio;
+            if (tipo === 'corridas') {
+                audio = document.getElementById('audioCorreidas');
+                audio.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+            } else if (tipo === 'times') {
+                audio = document.getElementById('audioTimes');
+                audio.src = 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3';
+            }
+            audio.play();
+        }
+
+        // Pausar vídeo ao fechar o modal
+        const videoModal = document.getElementById('videoModal');
+        const video = document.getElementById('raceVideo');
+
+        videoModal.addEventListener('hidden.bs.modal', () => {
+            video.pause();
+            video.currentTime = 0;
+        });
+    </script>
+
+</body>
+</html>
